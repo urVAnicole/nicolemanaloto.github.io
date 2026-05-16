@@ -1,0 +1,2220 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nicole Manaloto — Portfolio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <style>
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0
+    }
+
+    :root {
+      --blue: #1A3DE8;
+      --yellow: #FFD600;
+      --white: #FFFFFF;
+      --off-white: #F4F2EB;
+      --black: #0a0a0a;
+      --gray-dark: #111827;
+      --gray-mid: #1f2937;
+      --text-dim: rgba(255, 255, 255, 0.65);
+      --text-faint: rgba(255, 255, 255, 0.38);
+      --title-font: 'Arial Black', 'Arial Bold', Arial, sans-serif;
+      --body-font: 'Inter', sans-serif;
+    }
+
+    html {
+      scroll-behavior: auto
+    }
+
+    body {
+      font-family: var(--body-font);
+      background: var(--black);
+      color: var(--white);
+      overflow-x: hidden
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 2000;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 2.5rem;
+      background: rgba(10, 10, 10, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(255, 214, 0, 0.12);
+      transition: background 0.4s ease, border-color 0.4s ease;
+    }
+
+    .nav-logo {
+      font-family: var(--title-font);
+      font-size: 1.1rem;
+      letter-spacing: 0.04em;
+      color: var(--yellow);
+      text-transform: uppercase;
+      transition: color 0.4s ease
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem
+    }
+
+    .nav-links a {
+      font-size: 0.68rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      color: rgba(255, 255, 255, 0.5);
+      text-decoration: none;
+      transition: color .2s
+    }
+
+    .nav-links a:hover {
+      color: var(--yellow)
+    }
+
+    /* ── NAV THEMES per slide ── */
+    /* Dark slides: hero, video-editor, game-dev, contact */
+    nav.theme-dark {
+      background: rgba(10, 10, 10, 0.92);
+      border-color: rgba(255, 214, 0, 0.12)
+    }
+
+    nav.theme-dark .nav-logo {
+      color: var(--yellow)
+    }
+
+    nav.theme-dark .nav-links a {
+      color: rgba(255, 255, 255, 0.5)
+    }
+
+    nav.theme-dark .nav-links a:hover {
+      color: var(--yellow)
+    }
+
+    /* Dark-navy: video editor */
+    nav.theme-navy {
+      background: rgba(13, 27, 140, 0.92);
+      border-color: rgba(255, 214, 0, 0.15)
+    }
+
+    nav.theme-navy .nav-logo {
+      color: var(--yellow)
+    }
+
+    nav.theme-navy .nav-links a {
+      color: rgba(255, 255, 255, 0.55)
+    }
+
+    nav.theme-navy .nav-links a:hover {
+      color: var(--yellow)
+    }
+
+    /* Light: credit-repair, admin-va */
+    nav.theme-light {
+      background: rgba(244, 242, 235, 0.95);
+      border-color: rgba(0, 0, 0, 0.1)
+    }
+
+    nav.theme-light .nav-logo {
+      color: var(--blue)
+    }
+
+    nav.theme-light .nav-links a {
+      color: rgba(0, 0, 0, 0.5)
+    }
+
+    nav.theme-light .nav-links a:hover {
+      color: var(--blue)
+    }
+
+    /* Blue: social-media */
+    nav.theme-blue {
+      background: rgba(26, 61, 232, 0.92);
+      border-color: rgba(255, 255, 255, 0.15)
+    }
+
+    nav.theme-blue .nav-logo {
+      color: var(--yellow)
+    }
+
+    nav.theme-blue .nav-links a {
+      color: rgba(255, 255, 255, 0.6)
+    }
+
+    nav.theme-blue .nav-links a:hover {
+      color: var(--yellow)
+    }
+
+    /* ══ STORY-SCROLL STRUCTURE ══
+   Mirrors the original FlowArt / FlowSection exactly.
+   Each [data-flow-section] is the outer pin target.
+   .flow-inner is the element that rotates in from 30deg.
+*/
+    [data-flow-section] {
+      position: relative;
+      min-height: 100vh;
+      width: 100%;
+      overflow: hidden;
+    }
+
+    .flow-inner {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+      width: 100%;
+      padding: 5.5rem 4vw 4vw;
+      gap: 0;
+      transform-origin: bottom left;
+      will-change: transform;
+    }
+
+    /* ── SHARED TYPOGRAPHY ── */
+    .sec-label {
+      font-size: 0.68rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.28em;
+      color: var(--text-dim);
+      margin-bottom: 1.4rem
+    }
+
+    .divider {
+      width: 100%;
+      height: 1px;
+      background: currentColor;
+      opacity: 0.15;
+      margin: 1.4vw 0
+    }
+
+    .big-title {
+      font-family: var(--title-font);
+      font-size: clamp(2.2rem, 7vw, 6.8rem);
+      line-height: 0.92;
+      letter-spacing: 0.01em;
+      text-transform: uppercase;
+    }
+
+    .sub-text {
+      max-width: 48ch;
+      font-size: clamp(0.9rem, 1.7vw, 1.15rem);
+      line-height: 1.7;
+      font-weight: 300
+    }
+
+    .section-subhead {
+      font-size: 0.63rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.2em;
+      margin-bottom: 0.7rem
+    }
+
+    /* ── HERO ── */
+    #hero .flow-inner {
+      background: var(--black);
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .hero-tag {
+      display: inline-block;
+      background: var(--yellow);
+      color: var(--black);
+      font-size: 0.62rem;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      padding: .38rem 1rem;
+      border-radius: 2px;
+      margin-bottom: 1.8rem
+    }
+
+    .hero-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 2rem;
+      flex-wrap: wrap;
+      padding-top: 2rem
+    }
+
+    .service-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .45rem
+    }
+
+    .service-pill {
+      border: 1px solid rgba(255, 214, 0, 0.35);
+      color: var(--yellow);
+      font-size: .62rem;
+      font-weight: 600;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      padding: .32rem .8rem;
+      border-radius: 99px
+    }
+
+    .scroll-hint {
+      font-size: .65rem;
+      font-weight: 600;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      color: var(--text-faint);
+      display: flex;
+      align-items: center;
+      gap: .45rem;
+      white-space: nowrap
+    }
+
+    .scroll-hint::after {
+      content: '↓';
+      font-size: 1rem;
+      animation: bob 1.6s ease-in-out infinite
+    }
+
+    @media(max-width:768px) {
+      #hero .flow-inner {
+        flex-direction: column;
+        padding-top: 5rem
+      }
+    }
+
+    @keyframes bob {
+
+      0%,
+      100% {
+        transform: translateY(0)
+      }
+
+      50% {
+        transform: translateY(5px)
+      }
+    }
+
+    /* ── VIDEO EDITOR ── */
+    #video-editor .flow-inner {
+      background: var(--gray-dark)
+    }
+
+    /* 9:16 portrait video grid — 4 cols so portrait videos sit naturally */
+    .video-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: .6rem;
+      margin: 1rem 0;
+    }
+
+    .vid-card {
+      position: relative;
+      aspect-ratio: 9/16;
+      background: #000;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 8px;
+      overflow: hidden;
+      cursor: pointer;
+      transition: border-color .18s, box-shadow .18s;
+      user-select: none;
+    }
+
+    .vid-card:hover {
+      border-color: rgba(255, 214, 0, 0.55);
+      box-shadow: 0 4px 20px rgba(0, 0, 0, .5)
+    }
+
+    .vid-card.vselected {
+      border-color: var(--yellow);
+      box-shadow: 0 0 0 2px rgba(255, 214, 0, 0.28)
+    }
+
+    /* Video fills the 9:16 box perfectly */
+    .vid-card video {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      pointer-events: none;
+    }
+
+    .vid-card.playing video {
+      pointer-events: auto
+    }
+
+    /* Overlay shown when not playing */
+    .vid-card-ui {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(to top, rgba(0, 0, 0, .65) 0%, rgba(0, 0, 0, .1) 50%, transparent 100%);
+      transition: opacity .2s;
+    }
+
+    .vid-card.playing .vid-card-ui {
+      opacity: 0;
+      pointer-events: none
+    }
+
+    .vid-play-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: var(--yellow);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform .15s;
+      flex-shrink: 0
+    }
+
+    .vid-card:hover .vid-play-btn {
+      transform: scale(1.1)
+    }
+
+    .vid-play-btn svg {
+      width: 13px;
+      height: 13px;
+      fill: var(--black);
+      margin-left: 2px
+    }
+
+    .vid-card-num {
+      position: absolute;
+      top: 7px;
+      left: 8px;
+      font-size: .5rem;
+      font-weight: 700;
+      letter-spacing: .1em;
+      color: rgba(255, 255, 255, .45);
+      z-index: 3
+    }
+
+    .vid-card-label {
+      position: absolute;
+      bottom: 7px;
+      left: 8px;
+      right: 8px;
+      font-size: .55rem;
+      font-weight: 600;
+      letter-spacing: .07em;
+      color: rgba(255, 255, 255, .8);
+      text-transform: uppercase;
+      z-index: 3;
+      pointer-events: none
+    }
+
+    /* Dark bg feedback — 20% bigger */
+    .feedback-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: .75rem;
+      margin-top: 1rem
+    }
+
+    .fb-card {
+      background: var(--gray-mid);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 10px;
+      padding: 1.3rem 1.4rem
+    }
+
+    .fb-card .stars {
+      color: var(--yellow);
+      font-size: 1rem;
+      letter-spacing: 2px;
+      margin-bottom: .5rem
+    }
+
+    .fb-card .quote {
+      font-size: .93rem;
+      line-height: 1.7;
+      color: rgba(255, 255, 255, 0.75);
+      margin-bottom: .75rem;
+      font-style: italic
+    }
+
+    .fb-card .client-name {
+      font-size: .77rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .12em;
+      color: var(--yellow)
+    }
+
+    .fb-card .client-role {
+      font-size: .68rem;
+      color: var(--text-faint);
+      margin-top: .12rem
+    }
+
+    /* ── GAME DEV ── */
+    #game-dev .flow-inner {
+      background: var(--black)
+    }
+
+    .game-player-wrap {
+      width: 100%;
+      margin: 1rem 0;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 214, 0, 0.12);
+      background: #000
+    }
+
+    .game-player-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: .65rem 1.2rem;
+      background: rgba(255, 255, 255, 0.04);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06)
+    }
+
+    .game-player-title {
+      font-size: .68rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: .14em;
+      color: var(--yellow)
+    }
+
+    .game-player-hint {
+      font-size: .58rem;
+      color: var(--text-faint)
+    }
+
+    .game-player-screen {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16/7;
+      background: #050505;
+      display: flex;
+      align-items: center;
+      justify-content: center
+    }
+
+    .game-player-screen video {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: none
+    }
+
+    .game-player-screen video.gactive {
+      display: block
+    }
+
+    .gp-idle {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: .5rem;
+      transition: opacity .25s;
+      pointer-events: none
+    }
+
+    .gp-idle.hidden {
+      opacity: 0
+    }
+
+    .gp-idle-icon {
+      font-size: 2rem;
+      opacity: .18
+    }
+
+    .gp-idle-text {
+      font-size: .63rem;
+      font-weight: 600;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      color: var(--text-faint)
+    }
+
+    .game-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: .6rem;
+      margin-bottom: 1rem
+    }
+
+    .game-card {
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 10px;
+      padding: .9rem;
+      background: rgba(255, 255, 255, 0.03);
+      transition: border-color .18s, background .18s, transform .15s;
+      cursor: pointer;
+      user-select: none
+    }
+
+    .game-card:hover {
+      border-color: rgba(255, 214, 0, 0.45);
+      background: rgba(255, 214, 0, 0.04);
+      transform: translateY(-2px)
+    }
+
+    .game-card.gselected {
+      border-color: var(--yellow);
+      background: rgba(255, 214, 0, 0.06)
+    }
+
+    .game-card .g-icon {
+      font-size: 1.3rem;
+      margin-bottom: .5rem
+    }
+
+    .game-card .g-title {
+      font-size: .8rem;
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: .14rem
+    }
+
+    .game-card .g-tech {
+      font-size: .57rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: .1em;
+      color: var(--yellow);
+      margin-bottom: .35rem
+    }
+
+    .game-card .g-desc {
+      font-size: .65rem;
+      line-height: 1.5;
+      color: rgba(255, 255, 255, 0.42)
+    }
+
+    .game-card .g-hint {
+      display: inline-flex;
+      align-items: center;
+      gap: .25rem;
+      margin-top: .45rem;
+      font-size: .57rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .1em;
+      color: var(--yellow);
+      opacity: 0;
+      transition: opacity .18s
+    }
+
+    .game-card:hover .g-hint,
+    .game-card.gselected .g-hint {
+      opacity: 1
+    }
+
+    /* Upwork feedback — full images 2×2 */
+    .upwork-feedback-row {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: .9rem;
+      margin-top: 1rem
+    }
+
+    .upwork-fb-card {
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      position: relative;
+      transition: transform .18s, box-shadow .18s
+    }
+
+    .upwork-fb-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 28px rgba(0, 0, 0, .5)
+    }
+
+    .upwork-fb-card img {
+      width: 100%;
+      height: auto;
+      display: block;
+      object-fit: contain
+    }
+
+    .upwork-badge {
+      position: absolute;
+      bottom: 9px;
+      right: 9px;
+      background: rgba(0, 0, 0, 0.65);
+      color: #6fda44;
+      font-size: .58rem;
+      font-weight: 700;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      padding: .2rem .5rem;
+      border-radius: 4px;
+      backdrop-filter: blur(4px)
+    }
+
+    /* Compact 3-col image cards for Social Media & Admin VA sections */
+    .sm-upwork-row {
+      grid-template-columns: repeat(3, 1fr) !important;
+      gap: .65rem
+    }
+
+    .sm-fb-img-card img {
+      max-height: 160px;
+      object-fit: cover;
+      object-position: top
+    }
+
+    /* ── CREDIT REPAIR ── */
+    #credit-repair .flow-inner {
+      background: var(--off-white);
+      color: var(--black)
+    }
+
+    #credit-repair .sec-label {
+      color: rgba(0, 0, 0, 0.48)
+    }
+
+    #credit-repair .big-title {
+      color: var(--black)
+    }
+
+    #credit-repair .sub-text {
+      color: rgba(0, 0, 0, 0.72)
+    }
+
+    #credit-repair .divider {
+      background: rgba(0, 0, 0, 1);
+      opacity: .14
+    }
+
+    .credit-top {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.3rem;
+      margin: 1.3rem 0 1rem
+    }
+
+    .credit-box {
+      background: #fff;
+      border-radius: 10px;
+      padding: 1.25rem 1.4rem;
+      border: 1px solid rgba(0, 0, 0, 0.09);
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06)
+    }
+
+    .credit-box h3 {
+      font-size: .6rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .2em;
+      color: rgba(0, 0, 0, 0.4);
+      margin-bottom: .85rem
+    }
+
+    .bullet-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: .48rem
+    }
+
+    .bullet-list li {
+      font-size: .76rem;
+      line-height: 1.45;
+      padding-left: 1.1rem;
+      position: relative;
+      font-weight: 500;
+      color: var(--black)
+    }
+
+    .bullet-list li::before {
+      content: '→';
+      position: absolute;
+      left: 0;
+      font-size: .68rem;
+      font-weight: 700;
+      color: var(--blue)
+    }
+
+    .neg-items-section {
+      margin-top: .15rem
+    }
+
+    .neg-items-section h3 {
+      font-size: .6rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .2em;
+      color: rgba(0, 0, 0, 0.4);
+      margin-bottom: .75rem
+    }
+
+    .neg-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: .5rem
+    }
+
+    .neg-card {
+      background: #fff;
+      border-radius: 8px;
+      padding: .82rem .95rem;
+      border: 1px solid rgba(0, 0, 0, 0.08);
+      border-left: 3px solid var(--black);
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: .65rem;
+      cursor: pointer;
+      transition: transform .15s, box-shadow .15s, border-left-color .15s;
+      user-select: none;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05)
+    }
+
+    .neg-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
+      border-left-color: var(--blue)
+    }
+
+    .neg-card.nc-active {
+      border-left-color: var(--blue);
+      background: #eef1fd
+    }
+
+    .neg-card-left {
+      display: flex;
+      flex-direction: column;
+      gap: .18rem;
+      min-width: 0
+    }
+
+    .neg-card .nc-label {
+      font-size: .69rem;
+      font-weight: 700;
+      color: var(--black);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis
+    }
+
+    .neg-card .nc-type {
+      font-size: .56rem;
+      font-weight: 600;
+      color: rgba(0, 0, 0, 0.38);
+      text-transform: uppercase;
+      letter-spacing: .08em
+    }
+
+    .neg-card-right {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: .3rem;
+      flex-shrink: 0
+    }
+
+    .nc-badge {
+      font-size: .52rem;
+      font-weight: 700;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      padding: .2rem .52rem;
+      border-radius: 4px;
+      white-space: nowrap
+    }
+
+    .nc-badge.removed {
+      background: var(--blue);
+      color: #fff
+    }
+
+    .nc-badge.disputed {
+      background: #4b5563;
+      color: #fff
+    }
+
+    .nc-badge.inprog {
+      background: #1f2937;
+      color: var(--yellow)
+    }
+
+    .nc-proof {
+      font-size: .56rem;
+      font-weight: 600;
+      color: var(--blue);
+      opacity: .48;
+      transition: opacity .15s;
+      white-space: nowrap
+    }
+
+    .neg-card:hover .nc-proof {
+      opacity: 1
+    }
+
+    /* ── LIGHTBOX ── */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: rgba(0, 0, 0, 0.93);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity .22s;
+      padding: 1.5rem
+    }
+
+    .lightbox.lbopen {
+      opacity: 1;
+      pointer-events: all
+    }
+
+    .lb-inner {
+      position: relative;
+      max-width: 760px;
+      width: 100%;
+      background: #111;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 214, 0, 0.18)
+    }
+
+    .lb-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: .72rem 1.2rem;
+      background: rgba(255, 255, 255, 0.04);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.07)
+    }
+
+    .lb-title {
+      font-family: var(--title-font);
+      font-size: .88rem;
+      letter-spacing: .04em;
+      color: var(--yellow)
+    }
+
+    .lb-close {
+      background: none;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      color: rgba(255, 255, 255, 0.8);
+      font-size: .64rem;
+      font-weight: 700;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      padding: .28rem .78rem;
+      border-radius: 6px;
+      cursor: pointer;
+      font-family: inherit;
+      transition: background .15s
+    }
+
+    .lb-close:hover {
+      background: rgba(255, 255, 255, 0.08)
+    }
+
+    .lb-img-wrap {
+      width: 100%;
+      max-height: 68vh;
+      overflow-y: auto;
+      background: #0a0a0a;
+      display: flex;
+      align-items: flex-start;
+      justify-content: center
+    }
+
+    .lb-img-wrap img {
+      width: 100%;
+      height: auto;
+      display: block
+    }
+
+    .lb-caption {
+      padding: .62rem 1.2rem;
+      font-size: .6rem;
+      color: rgba(255, 255, 255, 0.33);
+      text-align: center;
+      letter-spacing: .06em;
+      text-transform: uppercase
+    }
+
+    /* ── SOCIAL MEDIA ── */
+    #social-media .flow-inner {
+      background: var(--blue)
+    }
+
+    #social-media .sec-label {
+      color: rgba(255, 255, 255, 0.6)
+    }
+
+    #social-media .big-title {
+      color: var(--white)
+    }
+
+    #social-media .sub-text {
+      color: rgba(255, 255, 255, 0.8)
+    }
+
+    #social-media .divider {
+      background: #fff
+    }
+
+    .tools-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: .6rem;
+      margin: 1rem 0
+    }
+
+    .tool-card {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 10px;
+      padding: .95rem;
+      text-align: center;
+      transition: background .18s
+    }
+
+    .tool-card:hover {
+      background: rgba(255, 255, 255, 0.14)
+    }
+
+    .tool-card .t-icon {
+      font-size: 1.4rem;
+      margin-bottom: .42rem
+    }
+
+    .tool-card .t-name {
+      font-size: .65rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .1em;
+      color: var(--white)
+    }
+
+    .tool-card .t-use {
+      font-size: .56rem;
+      color: rgba(255, 255, 255, 0.48);
+      margin-top: .14rem
+    }
+
+    .sm-fb-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: .75rem;
+      margin-top: 1rem
+    }
+
+    /* Client history cards */
+    .client-history-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: .65rem;
+      margin: 1rem 0
+    }
+
+    .client-history-card {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 10px;
+      padding: 1rem 1.15rem;
+      transition: background .18s, transform .15s
+    }
+
+    .client-history-card:hover {
+      background: rgba(255, 255, 255, 0.14);
+      transform: translateY(-2px)
+    }
+
+    .client-history-card .ch-company {
+      font-size: .82rem;
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: .3rem
+    }
+
+    .client-history-card .ch-role {
+      font-size: .65rem;
+      font-weight: 500;
+      color: rgba(255, 255, 255, 0.55);
+      text-transform: uppercase;
+      letter-spacing: .1em;
+      line-height: 1.4
+    }
+
+    .client-history-card .ch-dot {
+      display: inline-block;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--yellow);
+      margin-right: .4rem;
+      flex-shrink: 0;
+      margin-top: .18rem
+    }
+
+    .client-history-card .ch-role-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 0
+    }
+
+    .sm-fb-card {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 10px;
+      padding: 1.3rem 1.4rem
+    }
+
+    .sm-fb-card .stars {
+      color: var(--yellow);
+      font-size: 1rem;
+      letter-spacing: 2px;
+      margin-bottom: .5rem
+    }
+
+    .sm-fb-card .quote {
+      font-size: .93rem;
+      line-height: 1.7;
+      color: rgba(255, 255, 255, 0.8);
+      margin-bottom: .75rem;
+      font-style: italic
+    }
+
+    .sm-fb-card .client-name {
+      font-size: .77rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .12em;
+      color: var(--yellow)
+    }
+
+    .sm-fb-card .client-role {
+      font-size: .68rem;
+      color: rgba(255, 255, 255, 0.42);
+      margin-top: .12rem
+    }
+
+    /* ── ADMIN VA ── */
+    #admin-va .flow-inner {
+      background: var(--off-white);
+      color: var(--black)
+    }
+
+    #admin-va .sec-label {
+      color: rgba(0, 0, 0, 0.44)
+    }
+
+    #admin-va .big-title {
+      color: var(--black)
+    }
+
+    #admin-va .sub-text {
+      color: rgba(0, 0, 0, 0.7)
+    }
+
+    #admin-va .divider {
+      background: rgba(0, 0, 0, 1);
+      opacity: .14
+    }
+
+    .skill-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .42rem;
+      margin: 1rem 0
+    }
+
+    .skill-tag {
+      background: var(--black);
+      color: var(--yellow);
+      font-size: .6rem;
+      font-weight: 700;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      padding: .27rem .72rem;
+      border-radius: 4px
+    }
+
+    .va-fb-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: .75rem;
+      margin-top: 1rem
+    }
+
+    .va-fb-card {
+      background: #fff;
+      border: 1px solid rgba(0, 0, 0, 0.09);
+      border-radius: 10px;
+      padding: 1.3rem 1.4rem;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05)
+    }
+
+    .va-fb-card .stars {
+      color: var(--blue);
+      font-size: 1rem;
+      letter-spacing: 2px;
+      margin-bottom: .5rem
+    }
+
+    .va-fb-card .quote {
+      font-size: .93rem;
+      line-height: 1.7;
+      color: rgba(0, 0, 0, 0.7);
+      margin-bottom: .75rem;
+      font-style: italic
+    }
+
+    .va-fb-card .client-name {
+      font-size: .77rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .12em;
+      color: var(--blue)
+    }
+
+    .va-fb-card .client-role {
+      font-size: .68rem;
+      color: rgba(0, 0, 0, 0.36);
+      margin-top: .12rem
+    }
+
+    /* ── CONTACT ── */
+    #contact .flow-inner {
+      background: var(--black);
+      align-items: center;
+      justify-content: center;
+      text-align: center
+    }
+
+    #contact .big-title {
+      color: var(--yellow);
+      margin: 1.2rem 0
+    }
+
+    .contact-form {
+      width: 100%;
+      max-width: 480px;
+      margin: 0 auto 1.8rem;
+      display: flex;
+      flex-direction: column;
+      gap: .7rem
+    }
+
+    .contact-form input,
+    .contact-form textarea {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 8px;
+      padding: .82rem 1rem;
+      color: var(--white);
+      font-family: var(--body-font);
+      font-size: .85rem;
+      outline: none;
+      transition: border-color .2s;
+      width: 100%
+    }
+
+    .contact-form input::placeholder,
+    .contact-form textarea::placeholder {
+      color: rgba(255, 255, 255, 0.27)
+    }
+
+    .contact-form input:focus,
+    .contact-form textarea:focus {
+      border-color: var(--yellow)
+    }
+
+    .contact-form textarea {
+      resize: vertical;
+      min-height: 100px
+    }
+
+    .cta-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: .55rem;
+      font-family: var(--title-font);
+      font-size: .78rem;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      padding: 1rem 2rem;
+      border-radius: 6px;
+      border: none;
+      cursor: pointer;
+      transition: transform .15s, box-shadow .15s;
+      text-decoration: none;
+      width: 100%;
+      font-weight: 700
+    }
+
+    .cta-btn.email {
+      background: var(--yellow);
+      color: var(--black)
+    }
+
+    .cta-btn.email:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 28px rgba(255, 214, 0, 0.35)
+    }
+
+    .cta-btn.whatsapp {
+      background: #25D366;
+      color: #fff
+    }
+
+    .cta-btn.whatsapp:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 28px rgba(37, 211, 102, 0.35)
+    }
+
+    .cta-btn-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: .85rem;
+      width: 100%;
+      margin-top: .25rem
+    }
+
+    .cta-icon {
+      font-size: 1rem;
+      line-height: 1
+    }
+
+    .contact-info {
+      font-size: .67rem;
+      color: rgba(255, 255, 255, 0.28);
+      letter-spacing: .1em;
+      margin-top: .7rem
+    }
+
+    /* ── RESPONSIVE ── */
+    @media(max-width:1100px) {
+      .video-grid {
+        grid-template-columns: repeat(3, 1fr)
+      }
+
+      .game-grid {
+        grid-template-columns: repeat(2, 1fr)
+      }
+
+      .tools-grid {
+        grid-template-columns: repeat(2, 1fr)
+      }
+    }
+
+    @media(max-width:900px) {
+      .video-grid {
+        grid-template-columns: repeat(2, 1fr)
+      }
+
+      .credit-top {
+        grid-template-columns: 1fr
+      }
+
+      .neg-grid {
+        grid-template-columns: 1fr
+      }
+
+      .feedback-row,
+      .sm-fb-row,
+      .va-fb-row {
+        grid-template-columns: 1fr 1fr
+      }
+
+      .upwork-feedback-row {
+        grid-template-columns: 1fr 1fr
+      }
+    }
+
+    @media(max-width:600px) {
+      .video-grid {
+        grid-template-columns: repeat(2, 1fr)
+      }
+
+      .game-grid,
+      .tools-grid {
+        grid-template-columns: 1fr 1fr
+      }
+
+      .neg-grid {
+        grid-template-columns: 1fr
+      }
+
+      .feedback-row,
+      .sm-fb-row,
+      .va-fb-row {
+        grid-template-columns: 1fr
+      }
+
+      .upwork-feedback-row {
+        grid-template-columns: 1fr
+      }
+
+      nav {
+        padding: .75rem 1.2rem
+      }
+
+      .nav-links {
+        display: none
+      }
+
+      .flow-inner {
+        padding: 5rem 5vw 4vw
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- LIGHTBOX -->
+  <div class="lightbox" id="lightbox">
+    <div class="lb-inner">
+      <div class="lb-header">
+        <span class="lb-title" id="lb-title">Proof of Removal</span>
+        <button class="lb-close" id="lb-close">✕ Close</button>
+      </div>
+      <div class="lb-img-wrap"><img id="lb-img" src="" alt="Proof document"></div>
+      <div class="lb-caption" id="lb-caption"></div>
+    </div>
+  </div>
+
+  <!-- NAV -->
+  <nav>
+    <div class="nav-logo">Nicole Manaloto</div>
+    <div class="nav-links">
+      <a href="#hero">Home</a>
+      <a href="#video-editor">Video</a>
+      <a href="#game-dev">Games</a>
+      <a href="#credit-repair">Credit</a>
+      <a href="#social-media">Social</a>
+      <a href="#admin-va">Admin</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </nav>
+
+  <!-- ══════════════════════════════════════
+     HERO
+══════════════════════════════════════ -->
+  <div data-flow-section id="hero">
+    <div class="flow-inner">
+      <div>
+        <div class="hero-tag">Available for Freelance</div>
+        <div class="sec-label">01 — Who I Am</div>
+        <div class="divider" style="background:#fff"></div>
+        <h1 class="big-title" style="color:#fff">Multi-<br>Skilled<br><span
+            style="color:var(--yellow)">Creative</span><br>Pro</h1>
+      </div>
+      <div class="hero-bottom">
+        <div>
+          <div class="service-pills">
+            <span class="service-pill">Video Editor</span>
+            <span class="service-pill">Game Developer</span>
+            <span class="service-pill">Social Media Manager</span>
+            <span class="service-pill">Credit Repair Specialist</span>
+            <span class="service-pill">Admin VA</span>
+          </div>
+          <p class="sub-text" style="margin-top:1rem;color:rgba(255,255,255,0.65);max-width:38ch">Five disciplines. One
+            professional. Results that speak for themselves — scroll to explore.</p>
+        </div>
+        <div class="scroll-hint">Scroll to explore</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════
+     VIDEO EDITOR
+══════════════════════════════════════ -->
+  <div data-flow-section id="video-editor">
+    <div class="flow-inner">
+      <div class="sec-label" style="color:rgba(255,255,255,0.52)">02 — Video Editor</div>
+      <h2 class="big-title" style="color:#fff">Cut.<br>Color.<br>Create.</h2>
+      <div class="divider" style="background:#fff"></div>
+      <p class="sub-text" style="color:rgba(255,255,255,0.68)">Cinematic edits, branded reels, and content that keeps
+        viewers watching from first frame to last.</p>
+      <div class="divider" style="background:#fff"></div>
+      <div class="section-subhead" style="color:rgba(255,255,255,0.38)">Previous Projects — Click to Play (9:16)</div>
+
+      <div class="video-grid">
+        <div class="vid-card">
+          <span class="vid-card-num">01</span>
+          <video src="VideoSample1.mov" preload="metadata" playsinline></video>
+          <div class="vid-card-ui">
+            <div class="vid-play-btn"><svg viewBox="0 0 16 16">
+                <polygon points="5,2 14,8 5,14" />
+              </svg></div>
+          </div>
+          <span class="vid-card-label">Project 01</span>
+        </div>
+        <div class="vid-card">
+          <span class="vid-card-num">02</span>
+          <video src="VideoSample2.mp4" preload="metadata" playsinline></video>
+          <div class="vid-card-ui">
+            <div class="vid-play-btn"><svg viewBox="0 0 16 16">
+                <polygon points="5,2 14,8 5,14" />
+              </svg></div>
+          </div>
+          <span class="vid-card-label">Project 02</span>
+        </div>
+        <div class="vid-card">
+          <span class="vid-card-num">03</span>
+          <video src="VideoSample3.mp4" preload="metadata" playsinline></video>
+          <div class="vid-card-ui">
+            <div class="vid-play-btn"><svg viewBox="0 0 16 16">
+                <polygon points="5,2 14,8 5,14" />
+              </svg></div>
+          </div>
+          <span class="vid-card-label">Project 03</span>
+        </div>
+        <div class="vid-card">
+          <span class="vid-card-num">04</span>
+          <video src="VideoSample4.mp4" preload="metadata" playsinline></video>
+          <div class="vid-card-ui">
+            <div class="vid-play-btn"><svg viewBox="0 0 16 16">
+                <polygon points="5,2 14,8 5,14" />
+              </svg></div>
+          </div>
+          <span class="vid-card-label">Project 04</span>
+        </div>
+        <div class="vid-card">
+          <span class="vid-card-num">05</span>
+          <video src="VideoSample7.MOV" preload="metadata" playsinline></video>
+          <div class="vid-card-ui">
+            <div class="vid-play-btn"><svg viewBox="0 0 16 16">
+                <polygon points="5,2 14,8 5,14" />
+              </svg></div>
+          </div>
+          <span class="vid-card-label">Project 05</span>
+        </div>
+        <div class="vid-card">
+          <span class="vid-card-num">06</span>
+          <video src="VideoSample8.mov" preload="metadata" playsinline></video>
+          <div class="vid-card-ui">
+            <div class="vid-play-btn"><svg viewBox="0 0 16 16">
+                <polygon points="5,2 14,8 5,14" />
+              </svg></div>
+          </div>
+          <span class="vid-card-label">Project 06</span>
+        </div>
+        <div class="vid-card">
+          <span class="vid-card-num">07</span>
+          <video src="VideoSample9.MOV" preload="metadata" playsinline></video>
+          <div class="vid-card-ui">
+            <div class="vid-play-btn"><svg viewBox="0 0 16 16">
+                <polygon points="5,2 14,8 5,14" />
+              </svg></div>
+          </div>
+          <span class="vid-card-label">Project 07</span>
+        </div>
+        <div class="vid-card">
+          <span class="vid-card-num">08</span>
+          <video src="VideoSample10.MOV" preload="metadata" playsinline></video>
+          <div class="vid-card-ui">
+            <div class="vid-play-btn"><svg viewBox="0 0 16 16">
+                <polygon points="5,2 14,8 5,14" />
+              </svg></div>
+          </div>
+          <span class="vid-card-label">Project 08</span>
+        </div>
+        <div class="vid-card">
+          <span class="vid-card-num">09</span>
+          <video src="VideoSample11.MOV" preload="metadata" playsinline></video>
+          <div class="vid-card-ui">
+            <div class="vid-play-btn"><svg viewBox="0 0 16 16">
+                <polygon points="5,2 14,8 5,14" />
+              </svg></div>
+          </div>
+          <span class="vid-card-label">Project 09</span>
+        </div>
+        <div class="vid-card">
+          <span class="vid-card-num">10</span>
+          <video src="VideoSample12.MOV" preload="metadata" playsinline></video>
+          <div class="vid-card-ui">
+            <div class="vid-play-btn"><svg viewBox="0 0 16 16">
+                <polygon points="5,2 14,8 5,14" />
+              </svg></div>
+          </div>
+          <span class="vid-card-label">Project 10</span>
+        </div>
+        <div class="vid-card">
+          <span class="vid-card-num">11</span>
+          <video src="VideoSample15.mov" preload="metadata" playsinline></video>
+          <div class="vid-card-ui">
+            <div class="vid-play-btn"><svg viewBox="0 0 16 16">
+                <polygon points="5,2 14,8 5,14" />
+              </svg></div>
+          </div>
+          <span class="vid-card-label">Project 11</span>
+        </div>
+        <div class="vid-card">
+          <span class="vid-card-num">12</span>
+          <video src="VideoSample17.MOV" preload="metadata" playsinline></video>
+          <div class="vid-card-ui">
+            <div class="vid-play-btn"><svg viewBox="0 0 16 16">
+                <polygon points="5,2 14,8 5,14" />
+              </svg></div>
+          </div>
+          <span class="vid-card-label">Project 12</span>
+        </div>
+      </div>
+
+      <div class="divider" style="background:#fff"></div>
+      <div class="section-subhead" style="color:rgba(255,255,255,0.38)">Client Feedback</div>
+      <div class="feedback-row">
+        <div class="fb-card">
+          <div class="stars">★★★★★</div>
+          <p class="quote">"Delivered a brand promo that completely exceeded expectations. Fast turnaround, sharp edits,
+            and stunning color grading."</p>
+          <div class="client-name">Marcus T.</div>
+          <div class="client-role">CEO, Apex Digital</div>
+        </div>
+        <div class="fb-card">
+          <div class="stars">★★★★★</div>
+          <p class="quote">"Our YouTube channel grew 40% after switching to their editing style. Knows exactly how to
+            keep the audience hooked."</p>
+          <div class="client-name">Priya L.</div>
+          <div class="client-role">YouTuber & Content Creator</div>
+        </div>
+        <div class="fb-card">
+          <div class="stars">★★★★★</div>
+          <p class="quote">"The wedding film made us cry happy tears. Every detail was captured beautifully. We'll
+            treasure it forever."</p>
+          <div class="client-name">Jamie & Alex R.</div>
+          <div class="client-role">Private Client</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════
+     GAME DEV
+══════════════════════════════════════ -->
+  <div data-flow-section id="game-dev">
+    <div class="flow-inner">
+      <div class="sec-label" style="color:rgba(255,255,255,0.52)">03 — Game Developer</div>
+      <h2 class="big-title" style="color:#fff">Play.<br>Build.<br>Ship.</h2>
+      <div class="divider" style="background:#fff"></div>
+      <p class="sub-text" style="color:rgba(255,255,255,0.68)">From concept to playable — click any game card below to
+        watch it in action.</p>
+      <div class="divider" style="background:#fff"></div>
+
+      <div class="game-player-wrap">
+        <div class="game-player-bar">
+          <span class="game-player-title" id="gp-title">Game Preview</span>
+          <span class="game-player-hint">Click a game card to play</span>
+        </div>
+        <div class="game-player-screen">
+          <div class="gp-idle" id="gp-idle">
+            <div class="gp-idle-icon">🎮</div>
+            <div class="gp-idle-text">Select a game below to preview</div>
+          </div>
+          <video id="gv1" src="2Pairs.mov" controls preload="metadata"></video>
+          <video id="gv2" src="FlipChallenge.mp4" controls preload="metadata"></video>
+          <video id="gv3" src="JustJump.mov" controls preload="metadata"></video>
+          <video id="gv4" src="SpinDot.mp4" controls preload="metadata"></video>
+          <video id="gv5" src="TapDatOrb.mov" controls preload="metadata"></video>
+          <video id="gv6" src="Roll.mov" controls preload="metadata"></video>
+          <video id="gv7" src="RedBlueRemake.m4v" controls preload="metadata"></video>
+          <video id="gv8" src="RedBlueOrig.m4v" controls preload="metadata"></video>
+        </div>
+      </div>
+
+      <div class="section-subhead" style="color:rgba(255,255,255,0.38);margin-bottom:.65rem">Games Developed</div>
+      <div class="game-grid">
+        <div class="game-card" data-gvid="gv1" data-gtitle="2 Pairs">
+          <div class="g-icon">🃏</div>
+          <div class="g-title">2 Pairs</div>
+          <div class="g-tech">Mobile · Puzzle</div>
+          <div class="g-desc">Fast-paced card-matching puzzle with tight mechanics.</div>
+          <div class="g-hint">▶ Watch Preview</div>
+        </div>
+        <div class="game-card" data-gvid="gv2" data-gtitle="Flip Challenge">
+          <div class="g-icon">🔄</div>
+          <div class="g-title">Flip Challenge</div>
+          <div class="g-tech">Mobile · Reflex</div>
+          <div class="g-desc">Precision flip mechanics — time your moves or fall short.</div>
+          <div class="g-hint">▶ Watch Preview</div>
+        </div>
+        <div class="game-card" data-gvid="gv3" data-gtitle="Just Jump">
+          <div class="g-icon">🦘</div>
+          <div class="g-title">Just Jump</div>
+          <div class="g-tech">Mobile · Platformer</div>
+          <div class="g-desc">One-button platformer with escalating difficulty.</div>
+          <div class="g-hint">▶ Watch Preview</div>
+        </div>
+        <div class="game-card" data-gvid="gv4" data-gtitle="Spin Dot">
+          <div class="g-icon">⚙️</div>
+          <div class="g-title">Spin Dot</div>
+          <div class="g-tech">Mobile · Arcade</div>
+          <div class="g-desc">Hypnotic rotation-based arcade with rhythm challenges.</div>
+          <div class="g-hint">▶ Watch Preview</div>
+        </div>
+        <div class="game-card" data-gvid="gv5" data-gtitle="Tap Dat Orb">
+          <div class="g-icon">🔮</div>
+          <div class="g-title">Tap Dat Orb</div>
+          <div class="g-tech">Mobile · Tap Game</div>
+          <div class="g-desc">Addictive orb-tapping with combo multipliers.</div>
+          <div class="g-hint">▶ Watch Preview</div>
+        </div>
+        <div class="game-card" data-gvid="gv6" data-gtitle="Roll">
+          <div class="g-icon">🎱</div>
+          <div class="g-title">Roll</div>
+          <div class="g-tech">Mobile · Physics</div>
+          <div class="g-desc">Physics-based rolling with tricky terrain.</div>
+          <div class="g-hint">▶ Watch Preview</div>
+        </div>
+        <div class="game-card" data-gvid="gv7" data-gtitle="Red Blue Remake">
+          <div class="g-icon">🔵</div>
+          <div class="g-title">Red Blue Remake</div>
+          <div class="g-tech">Mobile · Remake</div>
+          <div class="g-desc">Modernized remake with polished visuals and new levels.</div>
+          <div class="g-hint">▶ Watch Preview</div>
+        </div>
+        <div class="game-card" data-gvid="gv8" data-gtitle="Red Blue Original">
+          <div class="g-icon">🔴</div>
+          <div class="g-title">Red Blue Original</div>
+          <div class="g-tech">Mobile · Classic</div>
+          <div class="g-desc">The original — where the series started.</div>
+          <div class="g-hint">▶ Watch Preview</div>
+        </div>
+      </div>
+
+      <div class="divider" style="background:#fff"></div>
+      <div class="section-subhead" style="color:rgba(255,255,255,0.38);margin-bottom:.65rem">Client Feedback — Verified
+        on Upwork</div>
+      <div class="upwork-feedback-row sm-upwork-row">
+        <div class="upwork-fb-card sm-fb-img-card"><img src="ClientFeedback3.png" alt="Upwork review"><span
+            class="upwork-badge">Upwork ✓</span></div>
+        <div class="upwork-fb-card sm-fb-img-card"><img src="ClientFeedback5.png" alt="Upwork review"><span
+            class="upwork-badge">Upwork ✓</span></div>
+        <div class="upwork-fb-card sm-fb-img-card"><img src="ClientFeedback6.png" alt="Upwork review"><span
+            class="upwork-badge">Upwork ✓</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════
+     CREDIT REPAIR
+══════════════════════════════════════ -->
+  <div data-flow-section id="credit-repair">
+    <div class="flow-inner">
+      <div class="sec-label">04 — Credit Repair Specialist</div>
+      <h2 class="big-title">Fix.<br>Boost.<br>Score.</h2>
+      <div class="divider"></div>
+      <p class="sub-text">Real results, real proof — click any item below to see the actual removal documentation.</p>
+      <div class="divider"></div>
+      <div class="credit-top">
+        <div class="credit-box">
+          <h3>Soft Skills</h3>
+          <ul class="bullet-list">
+            <li>Active listening & client communication</li>
+            <li>Negotiation with creditors & bureaus</li>
+            <li>Analytical problem solving</li>
+            <li>Patience and emotional intelligence</li>
+            <li>Detail-oriented documentation</li>
+            <li>Ethical advisory & client education</li>
+            <li>Conflict resolution with collectors</li>
+            <li>Time management & follow-through</li>
+          </ul>
+        </div>
+        <div class="credit-box">
+          <h3>Software & Tools</h3>
+          <ul class="bullet-list">
+            <li>Credit Karma & Credit Sesame</li>
+            <li>DisputeBee (dispute automation)</li>
+            <li>IdentityIQ (bureau monitoring)</li>
+            <li>SmartCredit (score tracking)</li>
+            <li>Experian, Equifax, TransUnion portals</li>
+            <li>USPS Certified Mail tracking</li>
+            <li>Google Workspace (client docs)</li>
+            <li>Notion (case management)</li>
+          </ul>
+        </div>
+      </div>
+      <div class="neg-items-section">
+        <h3>Negative Items Removed — Click for Proof</h3>
+        <div class="neg-grid">
+          <div class="neg-card" data-img="CollectionAccountRemoval1.png" data-label="Collection Removal — Capital One"
+            data-caption="Collection/Chargeoff deleted from TransUnion & Experian">
+            <div class="neg-card-left"><span class="nc-label">Collection Account Removal</span><span
+                class="nc-type">Collection Account Removal</span></div>
+            <div class="neg-card-right"><span class="nc-badge removed">Removed</span><span class="nc-proof">View Proof
+                →</span></div>
+          </div>
+          <div class="neg-card" data-img="CollectionAccountRemoval2.png"
+            data-label="Collection Removal — Frontier Comms"
+            data-caption="Collection/Chargeoff deleted from all 3 bureaus">
+            <div class="neg-card-left"><span class="nc-label">Collection Account Removal</span><span
+                class="nc-type">Collection Account Removal</span></div>
+            <div class="neg-card-right"><span class="nc-badge removed">Removed</span><span class="nc-proof">View Proof
+                →</span></div>
+          </div>
+          <div class="neg-card" data-img="InquiryRemoval6.png" data-label="Inquiry Removal — Dpt Ed/aidv"
+            data-caption="Hard inquiry deleted from all 3 bureaus under 15 USC 1666B">
+            <div class="neg-card-left"><span class="nc-label">Hard Inquiry Removal</span><span class="nc-type">Hard
+                Inquiry Removal</span></div>
+            <div class="neg-card-right"><span class="nc-badge removed">Removed</span><span class="nc-proof">View Proof
+                →</span></div>
+          </div>
+          <div class="neg-card" data-img="InquiryRemoval2.png" data-label="Client Score — 743 Points"
+            data-caption="Post-dispute: Equifax 743 (+119pts) · TransUnion 740 (+76pts) · Experian 743 (+69pts)">
+            <div class="neg-card-left"><span class="nc-label">Credit Score Improvement</span><span class="nc-type">743
+                Score · 131 Items Deleted</span></div>
+            <div class="neg-card-right"><span class="nc-badge removed">Result</span><span class="nc-proof">View Proof
+                →</span></div>
+          </div>
+          <div class="neg-card" data-img="LatePaymentDeletions1.png" data-label="Late Payment Deletion — CB Indigo"
+            data-caption="Late 60 Days removed from all 3 bureaus">
+            <div class="neg-card-left"><span class="nc-label">Late
+                Payment Deletion</span><span class="nc-type">60 Days Later Payment</span></div>
+            <div class="neg-card-right"><span class="nc-badge removed">Removed</span><span class="nc-proof">View Proof
+                →</span></div>
+          </div>
+          <div class="neg-card" data-img="LatePaymentDeletions4.png" data-label="Late Payment Deletion — Kia Financial"
+            data-caption="Late 30 Days (×2) removed from Equifax & TransUnion">
+            <div class="neg-card-left"><span class="nc-label">Late
+                Payment Deletion</span><span class="nc-type"> 30 Days Late
+                Payment</span></div>
+            <div class="neg-card-right"><span class="nc-badge removed">Removed</span><span class="nc-proof">View Proof
+                →</span></div>
+          </div>
+          <div class="neg-card" data-img="RepossRemoval.png" data-label="Repossession Removal — North Mill Equipment"
+            data-caption="Repossession deleted from Experian under 15 U.S. Code 1681b">
+            <div class="neg-card-left"><span class="nc-label">Repossession Removal</span><span
+                class="nc-type">Repossession Removal</span></div>
+            <div class="neg-card-right"><span class="nc-badge removed">Removed</span><span class="nc-proof">View Proof
+                →</span></div>
+          </div>
+          <div class="neg-card" data-img="PostBankruptcyReport.png" data-label="Post-Bankruptcy Dispute — Barclays Bank"
+            data-caption="Chapter 7 bankruptcy reporting error — paid in full before filing">
+            <div class="neg-card-left"><span class="nc-label">Post-Bankruptcy Dispute</span><span class="nc-type">BK
+                Error</span></div>
+            <div class="neg-card-right"><span class="nc-badge disputed">Disputed</span><span class="nc-proof">View Proof
+                →</span></div>
+          </div>
+          <div class="neg-card" data-img="PostBankruptyReportingError.png"
+            data-label="Post-Bankruptcy Error — First Premier"
+            data-caption="Account included in bankruptcy — reporting error disputed under FCRA">
+            <div class="neg-card-left"><span class="nc-label">Post-Bankruptcy Reporting Error</span><span
+                class="nc-type">Post-Bankruptcy Reporting Error</span></div>
+            <div class="neg-card-right"><span class="nc-badge inprog">In Progress</span><span class="nc-proof">View
+                Proof →</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════
+     SOCIAL MEDIA
+══════════════════════════════════════ -->
+  <div data-flow-section id="social-media">
+    <div class="flow-inner">
+      <div class="sec-label">05 — Social Media Manager</div>
+      <h2 class="big-title">Post.<br>Grow.<br>Convert.</h2>
+      <div class="divider"></div>
+      <p class="sub-text">Strategy-driven content, community management, and data-backed campaigns across every major
+        platform.</p>
+      <div class="divider"></div>
+      <div class="section-subhead" style="color:rgba(255,255,255,0.45)">Tools & Platforms</div>
+      <div class="tools-grid">
+        <div class="tool-card">
+          <div class="t-icon">📱</div>
+          <div class="t-name">Meta Business Suite</div>
+          <div class="t-use">FB & IG Management</div>
+        </div>
+        <div class="tool-card">
+          <div class="t-icon">🎵</div>
+          <div class="t-name">TikTok Ads Manager</div>
+          <div class="t-use">Short-Form Campaigns</div>
+        </div>
+        <div class="tool-card">
+          <div class="t-icon">🗓</div>
+          <div class="t-name">Hootsuite</div>
+          <div class="t-use">Multi-Platform Scheduling</div>
+        </div>
+        <div class="tool-card">
+          <div class="t-icon">📊</div>
+          <div class="t-name">Sprout Social</div>
+          <div class="t-use">Analytics & Reporting</div>
+        </div>
+        <div class="tool-card">
+          <div class="t-icon">🎨</div>
+          <div class="t-name">Canva Pro</div>
+          <div class="t-use">Graphics & Branding</div>
+        </div>
+        <div class="tool-card">
+          <div class="t-icon">🔁</div>
+          <div class="t-name">Buffer</div>
+          <div class="t-use">Content Scheduling</div>
+        </div>
+        <div class="tool-card">
+          <div class="t-icon">📈</div>
+          <div class="t-name">Google Analytics</div>
+          <div class="t-use">Traffic & Conversion</div>
+        </div>
+        <div class="tool-card">
+          <div class="t-icon">🔗</div>
+          <div class="t-name">Linktree + Later</div>
+          <div class="t-use">Link-in-Bio & Grids</div>
+        </div>
+      </div>
+      <div class="divider"></div>
+      <div class="section-subhead" style="color:rgba(255,255,255,0.45)">Client History</div>
+      <div class="client-history-grid">
+        <div class="client-history-card">
+          <div class="ch-company">Nuboir Media</div>
+          <div class="ch-role-row"><span class="ch-dot"></span><span class="ch-role">YouTube Shorts Video Editor</span>
+          </div>
+        </div>
+        <div class="client-history-card">
+          <div class="ch-company">SheTrains</div>
+          <div class="ch-role-row"><span class="ch-dot"></span><span class="ch-role">Video Editor / Social Media
+              Manager</span></div>
+        </div>
+        <div class="client-history-card">
+          <div class="ch-company">The Super Challenge</div>
+          <div class="ch-role-row"><span class="ch-dot"></span><span class="ch-role">Video Editor / Social Media
+              Manager</span></div>
+        </div>
+        <div class="client-history-card">
+          <div class="ch-company">Songo Media Partnerships</div>
+          <div class="ch-role-row"><span class="ch-dot"></span><span class="ch-role">Creator Partnership
+              Specialist</span></div>
+        </div>
+        <div class="client-history-card">
+          <div class="ch-company">MKRE</div>
+          <div class="ch-role-row"><span class="ch-dot"></span><span class="ch-role">Real Estate Video Editor</span>
+          </div>
+        </div>
+        <div class="client-history-card">
+          <div class="ch-company">Finders Key Buyers Agent</div>
+          <div class="ch-role-row"><span class="ch-dot"></span><span class="ch-role">Video Editor</span></div>
+        </div>
+      </div>
+      <div class="divider"></div>
+      <div class="section-subhead" style="color:rgba(255,255,255,0.45)">Client Feedback</div>
+      <div class="upwork-feedback-row sm-upwork-row">
+        <div class="upwork-fb-card sm-fb-img-card"><img src="ClientFeedback6.png" alt="Upwork review"><span
+            class="upwork-badge">Upwork ✓</span></div>
+        <div class="upwork-fb-card sm-fb-img-card"><img src="ClientFeedback9.png" alt="Upwork review"><span
+            class="upwork-badge">Upwork ✓</span></div>
+        <div class="upwork-fb-card sm-fb-img-card"><img src="ClientFeedback7.png" alt="Upwork review"><span
+            class="upwork-badge">Upwork ✓</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════
+     ADMIN VA
+══════════════════════════════════════ -->
+  <div data-flow-section id="admin-va">
+    <div class="flow-inner">
+      <div class="sec-label">06 — Admin Virtual Assistant</div>
+      <h2 class="big-title">Organize.<br>Execute.<br>Deliver.</h2>
+      <div class="divider"></div>
+      <p class="sub-text">Seamless backend support so you can focus on what actually moves the needle.</p>
+      <div class="divider"></div>
+      <div class="section-subhead">Core Skills</div>
+      <div class="skill-tags">
+        <span class="skill-tag">Email Management</span><span class="skill-tag">Calendar Scheduling</span>
+        <span class="skill-tag">Data Entry</span><span class="skill-tag">CRM Management</span>
+        <span class="skill-tag">Research & Reporting</span><span class="skill-tag">Invoicing</span>
+        <span class="skill-tag">Travel Booking</span><span class="skill-tag">Document Prep</span>
+        <span class="skill-tag">Transcription</span><span class="skill-tag">Client Onboarding</span>
+        <span class="skill-tag">Slack / Teams</span><span class="skill-tag">Notion / Asana</span>
+      </div>
+      <div class="divider"></div>
+      <div class="section-subhead">Client Feedback — Verified on Upwork</div>
+      <div class="upwork-feedback-row sm-upwork-row" style="grid-template-columns:repeat(3,1fr)">
+        <div class="upwork-fb-card"><img src="ClientFeedback4.png"
+            alt="Upwork review — Sports Documentary Data Entry"><span class="upwork-badge" style="color:#6fda44">Upwork
+            ✓</span></div>
+        <div class="upwork-fb-card"><img src="ClientFeedback2.png" alt="Upwork review — Marketing"><span
+            class="upwork-badge" style="color:#6fda44">Upwork ✓</span></div>
+        <div class="upwork-fb-card"><img src="ClientFeedback3.png" alt="Upwork review — iOS and Android VA"><span
+            class="upwork-badge" style="color:#6fda44">Upwork ✓</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════
+     CONTACT
+══════════════════════════════════════ -->
+  <div data-flow-section id="contact">
+    <div class="flow-inner" style="align-items:center;justify-content:center;text-align:center">
+      <div class="sec-label" style="color:rgba(255,255,255,0.4);text-align:center;width:100%">07 — Let's Work Together
+      </div>
+      <h2 class="big-title" style="color:var(--yellow);text-align:center">Hire<br>Me<br>Now</h2>
+      <p class="sub-text" style="text-align:center;margin:0 auto 1.8rem;color:rgba(255,255,255,0.62)">Ready to get
+        started? Reach out directly — I respond within 24 hours.</p>
+      <div class="contact-form">
+        <input type="text" placeholder="Your Name">
+        <input type="email" placeholder="Your Email Address">
+        <input type="text" placeholder="Service needed (Video / Games / Social / Credit / Admin)">
+        <textarea placeholder="Tell me about your project or what you need help with..."></textarea>
+        <div class="cta-btn-row">
+          <a class="cta-btn email" href="mailto:nicomana8022@gmail.com?subject=Portfolio%20Inquiry&body=Hi%20Nicole%2C"
+            target="_blank">
+            <span class="cta-icon">✉️</span> Send Email
+          </a>
+          <a class="cta-btn whatsapp"
+            href="https://wa.me/639995619037?text=Hi%20Nicole%2C%20I%20saw%20your%20portfolio%20and%20I%27d%20like%20to%20work%20with%20you!"
+            target="_blank">
+            <span class="cta-icon">💬</span> WhatsApp Me
+          </a>
+        </div>
+      </div>
+      <div class="contact-info"> &nbsp;·&nbsp; Available Worldwide &nbsp;·&nbsp;
+      </div>
+    </div>
+  </div>
+
+  <script>
+    gsap.registerPlugin(ScrollTrigger);
+
+    // ══════════════════════════════════════════════════════════
+    // EXACT STORY-SCROLL ANIMATION — mirrors original FlowArt:
+    //
+    //  1. Each section gets a zIndex = i + 1 (later slides on top)
+    //  2. Sections i > 0 start at rotation:30 with transformOrigin
+    //     'bottom left', and scrub-animate to rotation:0 as the
+    //     section enters (trigger: section start/bottom → top 25%)
+    //  3. Every section except the LAST is pinned with pinSpacing:false
+    //     so sections stack perfectly without layout gaps
+    // ══════════════════════════════════════════════════════════
+    (function initStoryScroll() {
+      const sections = Array.from(document.querySelectorAll('[data-flow-section]'));
+
+      sections.forEach(function (section, i) {
+        // Stack sections: later ones appear on top
+        gsap.set(section, { zIndex: i + 1 });
+
+        const inner = section.querySelector('.flow-inner');
+        if (!inner) return;
+
+        // All sections after the first swing in from 30° bottom-left
+        if (i > 0) {
+          gsap.set(inner, { rotation: 30, transformOrigin: 'bottom left' });
+
+          var rotTween = gsap.to(inner, {
+            rotation: 0,
+            ease: 'none',
+            scrollTrigger: {
+              trigger: section,
+              start: 'top bottom',   // animation starts when section top hits viewport bottom
+              end: 'top 20%',       // very long travel distance = much less sensitive
+              scrub: true,            // 2.5s smooth lag — feels slow and intentional
+            }
+          });
+        }
+
+        // Pin every section except the last (no pinSpacing — stack effect)
+        if (i < sections.length - 1) {
+          ScrollTrigger.create({
+            trigger: section,
+            start: 'bottom bottom',
+            end: 'bottom top',
+            pin: true,
+            pinSpacing: false,
+          });
+        }
+      });
+
+      ScrollTrigger.refresh();
+    }());
+
+    // ══════════════════════════════════════════
+    // NAV THEME — adopts color of the active slide
+    // Each section maps to a nav theme class.
+    // ScrollTrigger fires onEnter/onLeaveBack to
+    // swap the class as sections enter the viewport.
+    // ══════════════════════════════════════════
+    (function initNavTheme() {
+      var nav = document.querySelector('nav');
+
+      // Map section id → nav theme class
+      var themeMap = {
+        'hero': 'theme-dark',
+        'video-editor': 'theme-navy',
+        'game-dev': 'theme-dark',
+        'credit-repair': 'theme-light',
+        'social-media': 'theme-blue',
+        'admin-va': 'theme-light',
+        'contact': 'theme-dark',
+      };
+
+      var allThemes = ['theme-dark', 'theme-navy', 'theme-light', 'theme-blue'];
+
+      function setTheme(id) {
+        allThemes.forEach(function (t) { nav.classList.remove(t); });
+        var theme = themeMap[id] || 'theme-dark';
+        nav.classList.add(theme);
+      }
+
+      // Start with hero theme
+      setTheme('hero');
+
+      var sections = Array.from(document.querySelectorAll('[data-flow-section]'));
+
+      sections.forEach(function (section) {
+        var id = section.id;
+        ScrollTrigger.create({
+          trigger: section,
+          start: 'top 60%',   // fire when section is well into view
+          end: 'bottom 40%',
+          onEnter: function () { setTheme(id); },
+          onEnterBack: function () { setTheme(id); },
+        });
+      });
+    }());
+
+    // ══════════════════════════════════════════
+    // VIDEO EDITOR — play inside each 9:16 card
+    // Click to play; click again to pause/reset
+    // ══════════════════════════════════════════
+    (function initVideoCards() {
+      var currentCard = null;
+
+      document.querySelectorAll('.vid-card').forEach(function (card) {
+        var video = card.querySelector('video');
+        var ui = card.querySelector('.vid-card-ui');
+
+        // Start with native controls hidden
+        video.controls = false;
+
+        card.addEventListener('click', function () {
+          // If this card is already playing, pause it
+          if (card.classList.contains('playing')) {
+            video.pause();
+            card.classList.remove('playing', 'vselected');
+            ui.style.opacity = '1';
+            video.controls = false;
+            currentCard = null;
+            return;
+          }
+
+          // Pause and reset whichever card was previously playing
+          if (currentCard && currentCard !== card) {
+            var pv = currentCard.querySelector('video');
+            var pu = currentCard.querySelector('.vid-card-ui');
+            pv.pause();
+            pv.currentTime = 0;
+            pv.controls = false;
+            currentCard.classList.remove('playing', 'vselected');
+            pu.style.opacity = '1';
+          }
+
+          // Play the clicked card
+          card.classList.add('playing', 'vselected');
+          ui.style.opacity = '0';
+          video.controls = true;
+          video.play().catch(function () { });
+          currentCard = card;
+        });
+
+        // Reset card UI when video ends naturally
+        video.addEventListener('ended', function () {
+          card.classList.remove('playing', 'vselected');
+          ui.style.opacity = '1';
+          video.controls = false;
+          video.currentTime = 0;
+          currentCard = null;
+        });
+      });
+    }());
+
+    // ══════════════════════════════════════
+    // GAME PLAYER
+    // ══════════════════════════════════════
+    (function initGamePlayer() {
+      var curVid = null;
+
+      document.querySelectorAll('.game-card').forEach(function (card) {
+        card.addEventListener('click', function () {
+          var vid = document.getElementById(card.dataset.gvid);
+          if (!vid) return;
+
+          document.querySelectorAll('.game-card').forEach(function (c) { c.classList.remove('gselected'); });
+          card.classList.add('gselected');
+          document.getElementById('gp-idle').classList.add('hidden');
+
+          if (curVid && curVid !== vid) {
+            curVid.pause();
+            curVid.classList.remove('gactive');
+          }
+
+          vid.classList.add('gactive');
+          document.getElementById('gp-title').textContent = card.dataset.gtitle;
+          vid.play().catch(function () { });
+          curVid = vid;
+        });
+      });
+    }());
+
+    // ══════════════════════════════════════
+    // CREDIT REPAIR LIGHTBOX
+    // ══════════════════════════════════════
+    (function initLightbox() {
+      var lb = document.getElementById('lightbox');
+      var lbImg = document.getElementById('lb-img');
+      var lbTitle = document.getElementById('lb-title');
+      var lbCapt = document.getElementById('lb-caption');
+
+      document.querySelectorAll('.neg-card').forEach(function (card) {
+        card.addEventListener('click', function () {
+          lbImg.src = card.dataset.img;
+          lbTitle.textContent = card.dataset.label;
+          lbCapt.textContent = card.dataset.caption;
+          document.querySelectorAll('.neg-card').forEach(function (c) { c.classList.remove('nc-active'); });
+          card.classList.add('nc-active');
+          lb.classList.add('lbopen');
+        });
+      });
+
+      document.getElementById('lb-close').addEventListener('click', function () {
+        lb.classList.remove('lbopen');
+        document.querySelectorAll('.neg-card').forEach(function (c) { c.classList.remove('nc-active'); });
+      });
+
+      lb.addEventListener('click', function (e) {
+        if (e.target === lb) {
+          lb.classList.remove('lbopen');
+          document.querySelectorAll('.neg-card').forEach(function (c) { c.classList.remove('nc-active'); });
+        }
+      });
+
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') lb.classList.remove('lbopen');
+      });
+    }());
+  </script>
+</body>
+
+</html>
